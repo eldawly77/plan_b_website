@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>PLAN△B</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial}
+
+/* ================= THEMES ================= */
+:root{
+--bg:#0b0b0b;
+--card:#111;
+--text:#d6c29f;
+--gold:#c9a24d;
+--diamond:#00cfff;
+--pyramid:#ffffff;
+}
+
+.light{
+--bg:#f3ead2;
+--card:#fff;
+--text:#000;
+--gold:#c9a24d;
+--diamond:#0077ff;
+--pyramid:#c9a24d;
+}
+
+/* ================= BODY ================= */
+body{
+background:
+repeating-linear-gradient(
+45deg,
+rgba(255,255,255,0.02),
+rgba(255,255,255,0.02) 2px,
+transparent 2px,
+transparent 6px
+),
+var(--bg);
+color:var(--text);
+min-height:100vh;
+}
+
+/* ================= HEADER ================= */
+header{
+background:
+linear-gradient(to top,#000,transparent),
+url("data:image/svg+xml,%3Csvg width='1200' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='200,280 350,80 500,280' fill='%23333'/%3E%3Cpolygon points='450,280 650,60 850,280' fill='%23444'/%3E%3Cpolygon points='750,280 900,100 1050,280' fill='%23222'/%3E%3C/svg%3E");
+background-size:cover;
+padding:70px 40px;
+position:relative;
+text-align:center;
+}
+
+.eye{
+position:absolute;
+right:40px;
+top:40px;
+font-size:5rem;
+color:var(--gold);
+}
+
+/* ================= HERO ================= */
+.hero{text-align:center;padding:70px 20px}
+.hero h1{font-size:4rem;letter-spacing:6px}
+
+.pyramid{
+display:inline-block;
+width:0;height:0;
+border-left:18px solid transparent;
+border-right:18px solid transparent;
+border-bottom:32px solid var(--pyramid);
+margin:0 6px;
+}
+
+/* ================= SECTION ================= */
+.section{
+padding:70px 20px;
+max-width:1100px;
+margin:auto;
+text-align:center;
+}
+
+/* ================= WHO ================= */
+.who{
+font-size:1.2rem;
+line-height:1.9;
+font-weight:bold;
+margin-bottom:80px;
+}
+
+/* ================= ADMINS ================= */
+.admins{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.admin-card{
+background:var(--card);
+padding:25px;
+border-radius:22px;
+width:240px;
+transition:.4s;
+}
+
+.admin-card:hover{transform:translateY(-6px)}
+
+.frame{
+width:130px;
+height:130px;
+border-radius:50%;
+margin:auto;
+margin-bottom:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:3rem;
+}
+
+.diamond{
+border:4px solid var(--diamond);
+box-shadow:0 0 35px var(--diamond);
+animation:pulse 2.5s infinite;
+}
+
+.gold{
+border:4px solid var(--gold);
+box-shadow:0 0 25px var(--gold);
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.1)}
+}
+
+.admin-card h3{color:var(--gold)}
+.admin-card p{opacity:.8;margin-bottom:15px}
+
+.links a{
+display:inline-block;
+text-decoration:none;
+color:var(--gold);
+border:1px solid var(--gold);
+padding:6px 14px;
+border-radius:20px;
+font-size:.85rem;
+}
+
+/* ================= YEARS ================= */
+.years{
+margin-top:90px;
+max-width:600px;
+margin-inline:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.year{
+background:#2f2f2f;
+border:2px solid var(--gold);
+color:var(--gold);
+padding:18px;
+border-radius:18px;
+cursor:pointer;
+transition:.3s;
+font-size:1.2rem;
+}
+
+.year:hover{
+background:var(--diamond);
+color:#000;
+border-color:var(--diamond);
+}
+
+.light .year{
+background:#fff;
+border-color:#000;
+color:#000;
+}
+
+/* ================= MATERIALS ================= */
+.materials{
+display:none;
+margin-top:60px;
+}
+
+.materials-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.material{
+background:var(--card);
+border:2px solid var(--gold);
+padding:25px;
+border-radius:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+.material:hover{
+border-color:var(--diamond);
+color:var(--diamond);
+}
+
+/* ================= TOGGLES ================= */
+.toggle{
+position:fixed;
+bottom:20px;
+width:55px;
+height:55px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+font-size:1.4rem;
+z-index:10;
+}
+
+.lang{right:20px;background:var(--gold)}
+.mode{right:85px;background:#000;color:#fff}
+.music{right:150px;background:#222;color:var(--gold)}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="pharaonic.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+<div class="eye">𓂀</div>
+</header>
+
+<section class="hero">
+<h1 data-ar="PLAN△B" data-en="PLAN△B" data-hg="𓊪𓃭𓄿𓈖𓎼">
+PLAN<span class="pyramid"></span>B
+</h1>
+</section>
+
+<section class="section">
+
+<!-- تم تعديل هذه الجملة -->
+<div class="who"
+data-ar="في حالة وجود أي أخطاء يرجى التواصل مع الإدارة"
+data-en="If there are any mistakes, please contact the administration"
+data-hg="𓇋𓏏𓇋𓏏𓆑 𓈖𓄿𓎛 𓏤 𓂋𓂝𓏏𓎛 𓋴𓀀">
+في حالة وجود أي أخطاء يرجى التواصل مع الإدارة
+</div>
+
+<div class="admins">
+
+<div class="admin-card">
+<div class="frame diamond">𓂋</div>
+<h3>أحمد عمرو محمد</h3>
+<p>Founder & Admin</p>
+<div class="links">
+<a href="https://wa.me/201118586503" target="_blank">WhatsApp</a>
+</div>
+</div>
+
+<div class="admin-card">
+<div class="frame gold">𓂀</div>
+<h3>حسن خليل</h3>
+<p>Co-Admin</p>
+<div class="links">
+<a href="https://wa.me/201129326437" target="_blank">WhatsApp</a>
+</div>
+</div>
+
+</div>
+
+<div class="years">
+<div class="year" onclick="openYear(1)" data-ar="أولى سياحة" data-en="First Year Tourism" data-hg="𓏏𓎛𓇋">أولى سياحة</div>
+<div class="year" onclick="openYear(2)" data-ar="ثانية سياحة" data-en="Second Year Tourism" data-hg="𓎡𓏏𓎼">ثانية سياحة</div>
+<div class="year" onclick="openYear(3)" data-ar="ثالثة سياحة" data-en="Third Year Tourism" data-hg="𓎼𓎛𓏏">ثالثة سياحة</div>
+<div class="year" onclick="openYear(4)" data-ar="رابعة سياحة" data-en="Fourth Year Tourism" data-hg="𓎡𓏤𓏏">رابعة سياحة</div>
+</div>
+
+<div class="materials" id="materials">
+<h2 id="materialsTitle"></h2>
+<div class="materials-grid">
+<div class="material" data-ar="ملازم" data-en="Handouts" data-hg="𓎛𓅓𓂋">ملازم</div>
+<div class="material" data-ar="محاضرات" data-en="Lectures" data-hg="𓎡𓂋𓏏">محاضرات</div>
+<div class="material" data-ar="ملخصات" data-en="Summaries" data-hg="𓋴𓈖𓎼">ملخصات</div>
+<div class="material" data-ar="مراجعة نهائية" data-en="Final Review" data-hg="𓂋𓏏𓎛">مراجعة نهائية</div>
+</div>
+</div>
+
+</section>
+
+<div class="toggle lang" onclick="changeLang()">𓂀</div>
+<div class="toggle mode" onclick="toggleMode()">☀</div>
+<div class="toggle music" onclick="toggleMusic()">🎵</div>
+
+<script>
+let lang=0;
+const langs=["ar","en","hg"];
+const music=document.getElementById("bgMusic");
+
+function applyLang(){
+document.querySelectorAll("[data-ar]").forEach(el=>{
+el.textContent=el.dataset[langs[lang]];
+});
+}
+
+function changeLang(){
+lang=(lang+1)%3;
+applyLang();
+}
+
+function toggleMode(){
+document.body.classList.toggle("light");
+}
+
+function toggleMusic(){
+if(music.paused){
+music.volume=0.25;
+music.play();
+}else{
+music.pause();
+}
+}
+
+function openYear(n){
+const titles={
+ar:["","مواد أولى سياحة","مواد ثانية سياحة","مواد ثالثة سياحة","مواد رابعة سياحة"],
+en:["","First Year Materials","Second Year Materials","Third Year Materials","Fourth Year Materials"],
+hg:["","𓏏𓎛𓇋","𓎡𓏏𓎼","𓎼𓎛𓏏","𓎡𓏤𓏏"]
+};
+document.getElementById("materials").style.display="block";
+document.getElementById("materialsTitle").textContent=titles[langs[lang]][n];
+applyLang();
+}
+</script>
+
+</body>
+</html>
